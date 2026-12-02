@@ -492,6 +492,27 @@
     }
   });
 
+  /* ===== Contacts map on mobile ===== */
+  const contactsGrid = $(".contacts__grid");
+  const contactsMap = $(".contacts__map");
+  const addressRow = $(".contact-row");
+  const contactsMobile = window.matchMedia("(max-width: 720px)");
+  const placeContactsMap = () => {
+    if (!contactsGrid || !contactsMap || !addressRow) return;
+
+    if (contactsMobile.matches) {
+      if (contactsMap.previousElementSibling !== addressRow) addressRow.after(contactsMap);
+      contactsMap.classList.add("contacts__map--inline");
+    } else {
+      if (contactsMap.parentElement !== contactsGrid) contactsGrid.append(contactsMap);
+      contactsMap.classList.remove("contacts__map--inline");
+    }
+  };
+
+  placeContactsMap();
+  if (contactsMobile.addEventListener) contactsMobile.addEventListener("change", placeContactsMap);
+  else contactsMobile.addListener(placeContactsMap);
+
   /* ===== Resize cleanup ===== */
   window.addEventListener("resize", () => {
     if (window.innerWidth > 1020 && menuOpen) closeMenu();

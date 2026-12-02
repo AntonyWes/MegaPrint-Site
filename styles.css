@@ -526,6 +526,18 @@ h2 {
   color: rgba(245, 241, 232, 0.56);
 }
 
+.topbar__address {
+  transition: color 0.2s;
+}
+
+.topbar__address:hover {
+  color: var(--paper);
+}
+
+.topbar__address:hover .topbar__muted {
+  color: rgba(245, 241, 232, 0.82);
+}
+
 .topbar__status {
   margin-inline: auto;
 }
@@ -2377,6 +2389,10 @@ h2 {
   flex-wrap: wrap;
   gap: 9px;
   margin-top: 26px;
+}
+
+.contacts__map--inline {
+  margin: 6px 0 14px;
 }
 
 .contacts__map {
