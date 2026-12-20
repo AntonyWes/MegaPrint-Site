@@ -2233,6 +2233,10 @@ h2 {
   gap: clamp(40px, 6vw, 64px);
 }
 
+.contacts__info.will-reveal {
+  transform: none;
+}
+
 .contacts__info h2 {
   margin-top: 14px;
   color: var(--paper);
@@ -2411,12 +2415,19 @@ h2 {
 
 .contacts__map {
   position: relative;
+  scroll-margin-top: calc(var(--header-h) + 16px);
 }
 
 .map-card {
+  /* Карта увеличена и сдвинута, чтобы обрезать встроенные контролы Яндекса справа и сверху */
+  --map-crop-r: 156px;
+  --map-crop-t: 52px;
+  /* Точка входа — ровно в центре нативной иконки «МегаПринт» */
+  --map-dot-x: 0px;
+  --map-dot-y: 0px;
   position: relative;
   overflow: hidden;
-  min-height: 520px;
+  height: 520px;
   border: 1px solid rgba(245, 241, 232, 0.2);
   border-radius: 20px;
   background: #2a2a2a;
@@ -2424,15 +2435,80 @@ h2 {
 }
 
 .map-card iframe {
+  position: absolute;
+  top: calc(-1 * var(--map-crop-t));
+  left: 0;
   display: block;
-  width: 100%;
-  height: 520px;
+  width: calc(100% + var(--map-crop-r));
+  height: calc(100% + var(--map-crop-t));
+  max-width: none;
   border: 0;
   filter: grayscale(0.15) contrast(1.02);
+  pointer-events: none;
+}
+
+.map-card__hit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 19px;
+  cursor: pointer;
+}
+
+.map-card__hit:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: -5px;
+}
+
+.map-card__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.map-card__entrance {
+  position: absolute;
+  top: calc(50% - var(--map-crop-t) / 2 + var(--map-dot-y));
+  left: calc(50% + var(--map-crop-r) / 2 + var(--map-dot-x));
+  width: 0;
+  height: 0;
+}
+
+.map-card__dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  border: 2.5px solid var(--paper);
+  border-radius: 50%;
+  background: var(--pink);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+  transform: translate(-50%, -50%);
+}
+
+.map-card__arrow {
+  position: absolute;
+  top: -16px;
+  left: -48px;
+  width: 40px;
+  height: 20px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--pink);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  /* Перпендикуляр к западному фасаду 7к2 (фасад завален на ~12°) */
+  transform: rotate(12deg);
+  transform-origin: center;
+  filter: drop-shadow(0 0 1px var(--paper)) drop-shadow(0 0 1.4px var(--paper)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.22));
 }
 
 .map-card__panel {
   position: absolute;
+  z-index: 3;
   right: 14px;
   bottom: 14px;
   left: 14px;
@@ -3273,12 +3349,8 @@ h2 {
     max-width: 720px;
   }
 
-  .map-card iframe {
-    height: 430px;
-  }
-
   .map-card {
-    min-height: 430px;
+    height: 430px;
   }
 }
 
@@ -3589,12 +3661,8 @@ h2 {
     font-size: 12.5px;
   }
 
-  .map-card iframe {
-    height: 360px;
-  }
-
   .map-card {
-    min-height: 360px;
+    height: 360px;
   }
 
   .map-card__panel span {
@@ -3827,6 +3895,12 @@ h2 {
 
   .footer__up {
     margin-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .map-card {
+    --map-crop-r: 104px;
   }
 }
 

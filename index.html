@@ -24,7 +24,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preload" href="assets/fonts/Unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/Onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261220-2">
+  <link rel="stylesheet" href="styles.css?v=20261220-9">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -50,8 +50,8 @@
     },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": 55.171458,
-      "longitude": 30.224231
+      "latitude": 55.171649,
+      "longitude": 30.224163
     },
     "openingHoursSpecification": [
       {
@@ -191,7 +191,7 @@
 
   <div class="topbar">
     <div class="container topbar__inner">
-      <a class="topbar__item topbar__address" href="https://yandex.by/maps/?text=%D0%92%D0%B8%D1%82%D0%B5%D0%B1%D1%81%D0%BA%2C%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%9F%D0%BE%D0%B1%D0%B5%D0%B4%D1%8B%2C%207/2&amp;z=17" target="_blank" rel="noopener" aria-label="Витебск, проспект Победы, 7/2 — открыть в Яндекс Картах">
+      <a class="topbar__item topbar__address" href="#contacts-map" aria-label="Витебск, проспект Победы, 7/2 — показать на карте">
         <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
         <span>Витебск, пр-т Победы, 7/2</span>
         <span class="topbar__muted">вход со двора</span>
@@ -952,14 +952,26 @@
           </div>
         </div>
 
-        <div class="contacts__map" data-reveal style="--delay: 120ms">
+        <div class="contacts__map" id="contacts-map">
+          <!-- Карта: статичное превью (вариант A). Как перейти на Яндекс Maps JS API (вариант B) — см. README.md, раздел «Карта и метка». -->
           <div class="map-card">
             <iframe
-              src="https://yandex.by/map-widget/v1/?ll=30.224231%2C55.171458&z=17&pt=30.224231%2C55.171458%2Cpm2rdm"
+              src="https://yandex.by/map-widget/v1/?ll=30.224163%2C55.171649&z=18.5"
               height="520"
               title="Копицентр МегаПринт на карте Витебска"
               allowfullscreen
-              referrerpolicy="no-referrer-when-downgrade"></iframe>
+              referrerpolicy="no-referrer-when-downgrade"
+              inert></iframe>
+            <a class="map-card__hit" href="https://yandex.by/maps/org/megaprint/239795333144/" target="_blank" rel="noopener" aria-label="Открыть МегаПринт на карте в Яндекс Картах"></a>
+            <div class="map-card__overlay" aria-hidden="true">
+              <div class="map-card__entrance">
+                <svg class="map-card__arrow" viewBox="0 0 44 24">
+                  <path d="M4 12h33"/>
+                  <path d="m28 5 9 7-9 7"/>
+                </svg>
+                <span class="map-card__dot"></span>
+              </div>
+            </div>
             <div class="map-card__panel">
               <svg class="map-card__mark" viewBox="0 0 240 226" aria-hidden="true"><use href="#logo-mark"/></svg>
               <div>
