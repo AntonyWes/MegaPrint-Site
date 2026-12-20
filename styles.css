@@ -335,6 +335,12 @@ h2 {
   margin-bottom: 6px;
 }
 
+.reviews__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 /* ===== Buttons ===== */
 .btn {
   display: inline-flex;
@@ -961,7 +967,7 @@ h2 {
 }
 
 .hero__trust-note {
-  max-width: 160px;
+  max-width: 200px;
 }
 
 .hero__visual {
@@ -1803,6 +1809,11 @@ h2 {
   /* keep digits uncondensed so they read as separate glyphs */
   letter-spacing: 0;
   line-height: 1;
+}
+
+.why__stats .why__stat--clients strong {
+  font-size: clamp(20px, 3.4vw, 50px);
+  white-space: nowrap;
 }
 
 .why__stat span {
@@ -3515,11 +3526,15 @@ h2 {
   }
 
   .why__stat {
-    padding: 0 18px;
+    padding: 0 12px;
   }
 
   .why__stat strong {
-    font-size: clamp(32px, 8vw, 44px);
+    font-size: clamp(28px, 6vw, 44px);
+  }
+
+  .why__stats .why__stat--clients strong {
+    font-size: clamp(22px, 3.4vw, 30px);
   }
 
   .why__stat span {
@@ -3750,6 +3765,10 @@ h2 {
   }
 
   .why__stat strong {
+    font-size: 36px;
+  }
+
+  .why__stats .why__stat--clients strong {
     font-size: 36px;
   }
 
